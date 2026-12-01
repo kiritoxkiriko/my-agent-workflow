@@ -43,8 +43,6 @@
 | [`rules/AGENTS.md`](./rules/AGENTS.md) | 全局规则真相源（T3 Code 版），下游 `curl` 后写入各 agent 规则位 | ✅ raw URL |
 | [`rules/AGENTS-no-t3.md`](./rules/AGENTS-no-t3.md) | 同一份规则去掉 T3 专有做法的版本；两版到「派活与交接」为止必须逐字一致 | ✅ raw URL |
 | [`skills/writing-documentation/`](./skills/writing-documentation) | Skill：写文档的工程面 | ✅ raw URL 按文件下载 |
-| [`skills/interrogate/`](./skills/interrogate) | Skill：多对手拆改动，只认跑出来的证据 | ✅ raw URL 按文件下载 |
-| [`skills/reframe/`](./skills/reframe) | Skill：换术语、借邻域词、重写描述 | ✅ raw URL 按文件下载 |
 | [`install/AGENT-BOOTSTRAP.md`](./install/AGENT-BOOTSTRAP.md) | Agent 环境安装剧本 | ✅ raw URL |
 | [`install/TERMINAL-SETUP.md`](./install/TERMINAL-SETUP.md) | macOS 终端工具链剧本，独立于 Agent 环境 | ✅ raw URL |
 | [`README.md`](./README.md) | 给人类的仓库地图与快速开始 | 仅 GitHub 阅读 |
@@ -104,7 +102,7 @@
 
 ```bash
 # 5.1 README ↔ BOOTSTRAP ↔ skills/ 三处 Skill 名单一致
-readme_skills=$(grep -oE '`(writing-documentation|interrogate|reframe)`' README.md | tr -d '`' | sort -u)
+readme_skills=$(grep -oE '`(writing-documentation)`' README.md | tr -d '`' | sort -u)
 boot_skills=$(grep -oE 'BUNDLED_SKILLS=\([^)]*\)' install/AGENT-BOOTSTRAP.md \
   | sed 's/BUNDLED_SKILLS=(//; s/)//' | tr -s ' ' '\n' | sed '/^$/d' | sort -u)
 disk_skills=$(find skills -maxdepth 2 -name SKILL.md -exec dirname {} \; | sed 's|skills/||' | sort -u)
@@ -159,7 +157,7 @@ python3 skills/writing-documentation/scripts/check_doc.py README.md AGENTS.md in
 - 常用 `scope`：`rules` / `skills` / `install` / `readme` / `agents`
 
 ```text
-feat(skills): 落地 interrogate 与 reframe
+feat(skills): 新增 writing-documentation 的飞书分支
 docs(readme): 按三层结构重写仓库导览
 refactor(rules): global/ 改名为 rules/
 chore(install): 更新 skill 分发清单

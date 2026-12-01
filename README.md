@@ -28,7 +28,7 @@
 | 目录 | 内容 | 谁看 |
 |---|---|---|
 | [`rules/`](./rules) | 全局规则：指令优先级、怎么配合、哪些事先问、怎么改、怎么验、写文档、派活与交接 | agent 每次会话都读 |
-| [`skills/`](./skills) | 随仓库分发的 Skill：`writing-documentation`、`interrogate`、`reframe` | agent 按触发词调用 |
+| [`skills/`](./skills) | 随仓库分发的 Skill：`writing-documentation` | agent 按触发词调用 |
 | [`install/`](./install) | 安装剧本：[`AGENT-BOOTSTRAP.md`](./install/AGENT-BOOTSTRAP.md) 装 Agent 环境，[`TERMINAL-SETUP.md`](./install/TERMINAL-SETUP.md) 配 macOS 终端 | 执行安装的 agent |
 | [`AGENTS.md`](./AGENTS.md) | 本仓库自己的维护规则 | 只有在本仓库改东西时 |
 
@@ -44,9 +44,7 @@ my-agent-workflow/
 │   ├── AGENTS.md          T3 Code 版全局规则
 │   └── AGENTS-no-t3.md    不带 T3 的版本，两版到「派活与交接」为止逐字一致
 ├── skills/
-│   ├── writing-documentation/
-│   ├── interrogate/
-│   └── reframe/
+│   └── writing-documentation/
 └── install/
     ├── AGENT-BOOTSTRAP.md Agent 环境安装剧本
     └── TERMINAL-SETUP.md  macOS 终端工具链
@@ -130,8 +128,6 @@ OpenCode 还要把 `~/.agents/AGENTS.md` 合并进 `~/.config/opencode/opencode.
 | Skill | 触发场景 |
 |---|---|
 | [`writing-documentation`](./skills/writing-documentation) | 写、改、整理技术文档与工作文档：写在哪、用什么骨架、飞书版式与归属、交付前怎么验 |
-| [`interrogate`](./skills/interrogate) | 逼供：多个对手并行拆一处改动，每条发现必须有跑出来的证据 |
-| [`reframe`](./skills/reframe) | 换词：给要做的东西配上专家术语，从相邻领域借词，再用新词重写描述 |
 
 业务类 Skill（飞书、云厂商、浏览器等）由各自来源管理，不随本仓库分发。
 
@@ -165,7 +161,7 @@ macOS + Homebrew + Zsh 用户可以把这句交给 agent：
 | 来源 | 内容 | 处理方式 |
 |---|---|---|
 | [卡兹克（@Khazix0918）的推文](https://x.com/Khazix0918/status/2124680457623425334) | `rules/AGENTS.md` 的写作方向和取材 | 只是启发，规则从零重写，不含他人原文 |
-| [backnotprop/pstack](https://github.com/backnotprop/pstack)（MIT，上游 `cursor/plugins/pstack`，作者 Poteto） | 「怎么改」「怎么验」里的四条方法论，以及 `interrogate`、`reframe` 两个 Skill 的原型 | 只取思路，中文重写，没有引入它的原则库、agent 定义和模型选择机制 |
+| [backnotprop/pstack](https://github.com/backnotprop/pstack)（MIT，上游 `cursor/plugins/pstack`，作者 Poteto） | 「怎么改」「怎么验」里的四条方法论 | 只取思路，中文重写，没有引入它的 Skill、原则库和 agent 定义 |
 | 本仓库 | `writing-documentation`、安装剧本、终端剧本 | 自己写 |
 
 从 pstack 吸收的四条，方便以后对照上游：
@@ -176,11 +172,6 @@ macOS + Homebrew + Zsh 用户可以把这句交给 agent：
 | 前提怀疑 | `principle-attack-the-premise` | 同一处连修两次不过，先写下失败共有的前提，再测它 |
 | 数字的可信度 | `principle-explain-the-number` | 跑之前先写什么结果会改变决定、噪声多大，再报是什么在限制它 |
 | 测试的两个反向改动 | `principle-test-behavior-not-implementation` | 把行为改坏要红，只换内部实现要绿 |
-
-两个 Skill 也来自它，但都重写过：
-
-- `interrogate` 原版串了 `arena` 和 `in-your-own-words` 两个 Skill，还从 `pstack-models` 配置文件里按角色挑模型。这里把需要的部分内联进来，模型按本仓库规则固定，不再依赖那两个文件。
-- `reframe` 原版要求每个术语都配一条确认过用法的链接。这条保留，因为它是整个 Skill 里唯一防灌水的东西。
 
 没有整套引入的原因：上游约 56 个 Skill、19 万字符，入口文件要求几乎所有原则在场；它默认「可逆的错误不必阻塞，先做后纠偏」，和本仓库要先问的清单直接冲突。
 
