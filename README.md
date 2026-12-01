@@ -1,6 +1,6 @@
 # my-agent-workflow
 
-> 个人 AI Coding Agent 工作流：一份跨仓库通用的全局规则、三个随仓库分发的 Skill，和把它们装进 Codex CLI / Codex App、Claude Code、OpenCode 的安装剧本。
+> 个人 AI Coding Agent 工作流：一份跨仓库通用的全局规则、随仓库分发的 Skill，和把它们装进 Codex CLI / Codex App、Claude Code、OpenCode 的安装剧本。
 
 - 仓库地址：<https://github.com/kiritoxkiriko/my-agent-workflow>
 - 沟通语言：简体中文。
@@ -94,7 +94,7 @@ Skill 实体统一放在 `~/.agents/skills/<name>/`，各平台用软链接指�
 
 ### 2. 安装共享 Skill
 
-跑剧本 §2，把缺失的 Skill 装到 `~/.agents/skills`。三个 Skill 都按文件从 raw URL 下载，已有的合法实体会跳过，不自动更新。
+跑剧本 §2，把缺失的 Skill 装到 `~/.agents/skills`。Skill 按文件从 raw URL 下载，已有的合法实体会跳过，不自动更新。
 
 例如 `writing-documentation` 的实体在 `~/.agents/skills/writing-documentation/SKILL.md`。每个 Skill 只装一次，多平台共用。
 
@@ -119,7 +119,7 @@ OpenCode 还要把 `~/.agents/AGENTS.md` 合并进 `~/.config/opencode/opencode.
 
 ### 5. 验证
 
-跑剧本 §5，检查每个 `SKILL.md`、软链接指向和规则副本一致。然后重开目标 agent 的会话，看 Skill 清单里有没有这三个，或者说一句「写一份文档」验证触发。
+跑剧本 §5，检查每个 `SKILL.md`、软链接指向和规则副本一致。然后重开目标 agent 的会话，看 Skill 清单里有没有它，或者说一句「写一份文档」验证触发。
 
 脚本能验证文件和链接，验证不了会话有没有真的加载。
 
@@ -179,6 +179,6 @@ macOS + Homebrew + Zsh 用户可以把这句交给 agent：
 
 - 本仓库：MIT，见 [LICENSE](./LICENSE)。
 - `rules/AGENTS.md` 与 `rules/AGENTS-no-t3.md`：本仓库独立撰写，写作方向受上述推文启发，不含他人规则原文。
-- `skills/` 下三个 Skill：随本仓库，MIT。
+- `skills/` 下的 Skill：随本仓库，MIT。
 
 Fork 之后可以按自己的偏好改 `rules/`；项目级约束继续留在各项目自己的 `AGENTS.md` 里。
