@@ -1,6 +1,6 @@
 # AGENT-BOOTSTRAP
 
-> 给 Codex CLI / Codex App、Claude Code、OpenCode 等 Agent 执行的安装入口。人类操作说明见 [README.md](./README.md)。
+> 给 Codex CLI / Codex App、Claude Code、OpenCode 等 Agent 执行的安装入口。人类操作说明见 [README.md](../README.md)。
 
 ## 目录
 
@@ -18,7 +18,7 @@
 
 按 §1 → §2 → §3 → §4 → §5 执行。在同一个 Bash 会话中运行代码块，保留变量与函数；不要直接把 Markdown 文件交给 shell 执行。
 
-- 安装范围：1 个随本仓库分发的 Skill、目标平台的软链接、通用规则和目标平台规则副本。
+- 安装范围：3 个随本仓库分发的 Skill、目标平台的软链接、通用规则和目标平台规则副本。
 - Skill 实体统一保存在 `~/.agents/skills`，各平台共用同一份文件。
 - 先预检，再安装。已有 Skill、独立目录、错误软链接均不得直接覆盖；有冲突时先报告具体路径，保留现场。
 - 规则文件有差异时，先展示 diff，结合本次用户授权决定是否合并或覆盖；覆盖前备份。
@@ -33,11 +33,13 @@
 PLATFORM=codex
 COMMON_SKILLS_DIR="$HOME/.agents/skills"
 COMMON_AGENTS_FILE="$HOME/.agents/AGENTS.md"
-RAW_AGENTS_URL="https://raw.githubusercontent.com/kiritoxkiriko/my-agent-workflow/next/global/AGENTS.md"
+RAW_AGENTS_URL="https://raw.githubusercontent.com/kiritoxkiriko/my-agent-workflow/next/rules/AGENTS.md"
 # 随本仓库分发的 Skill：按文件从 raw URL 下载，不 clone 本仓库。
 RAW_SKILLS_URL="https://raw.githubusercontent.com/kiritoxkiriko/my-agent-workflow/next/skills"
-BUNDLED_SKILLS=(writing-documentation)
+BUNDLED_SKILLS=(interrogate reframe writing-documentation)
 BUNDLED_SKILL_FILES=(
+  interrogate/SKILL.md
+  reframe/SKILL.md
   writing-documentation/SKILL.md
   writing-documentation/references/doc-types.md
   writing-documentation/references/feishu-docs.md

@@ -4,6 +4,18 @@
 
 ---
 
+## 目录
+
+- [0. 目标与边界](#0-目标与边界)
+- [1. 预检](#1-预检)
+- [2. 安装 Yazi、zoxide 与预览依赖](#2-安装-yazizoxide-与预览依赖)
+- [3. 用 zoxide 替换 jump](#3-用-zoxide-替换-jump)
+- [4. 配置 Yazi](#4-配置-yazi)
+- [5. 配置 Zsh](#5-配置-zsh)
+- [6. 配置 Neovim Solarized Light / Dark](#6-配置-neovim-solarized-light--dark)
+- [7. 验证](#7-验证)
+- [8. 回滚](#8-回滚)
+
 ## 0. 目标与边界
 
 执行完成后，本机应具备：
