@@ -156,24 +156,13 @@ macOS + Homebrew + Zsh 用户可以把这句交给 agent：
 
 ## 来源
 
-规则和 Skill 分三个来源，改的时候按这个分：
-
 | 来源 | 内容 | 处理方式 |
 |---|---|---|
 | [卡兹克（@Khazix0918）的推文](https://x.com/Khazix0918/status/2124680457623425334) | `rules/AGENTS.md` 的写作方向和取材 | 只是启发，规则从零重写，不含他人原文 |
-| [backnotprop/pstack](https://github.com/backnotprop/pstack)（MIT，上游 `cursor/plugins/pstack`，作者 Poteto） | 「怎么改」「怎么验」里的四条方法论 | 只取思路，中文重写，没有引入它的 Skill、原则库和 agent 定义 |
+| 多家 agent 工作流的公开做法，包括 [backnotprop/pstack](https://github.com/backnotprop/pstack)（MIT，上游 `cursor/plugins/pstack`，作者 Poteto） | 「怎么改」「怎么验」里的排查与验收方法 | 按本仓库的场景重写，不引入它们的 Skill、原则库和 agent 定义 |
 | 本仓库 | `writing-documentation`、安装剧本、终端剧本 | 自己写 |
 
-从 pstack 吸收的四条，方便以后对照上游：
-
-| 本仓库的说法 | 上游原则 | 大意 |
-|---|---|---|
-| 造杠杆 | `principle-build-the-lever` | 同类改动不是两三处手改得完的，先写脚本、codemod 或检查 |
-| 前提怀疑 | `principle-attack-the-premise` | 同一处连修两次不过，先写下失败共有的前提，再测它 |
-| 数字的可信度 | `principle-explain-the-number` | 跑之前先写什么结果会改变决定、噪声多大，再报是什么在限制它 |
-| 测试的两个反向改动 | `principle-test-behavior-not-implementation` | 把行为改坏要红，只换内部实现要绿 |
-
-没有整套引入的原因：上游约 56 个 Skill、19 万字符，入口文件要求几乎所有原则在场；它默认「可逆的错误不必阻塞，先做后纠偏」，和本仓库要先问的清单直接冲突。
+这些做法的上游是一整套绑定具体模型的 Skill，多数要求入口文件里几乎所有原则同时在场，还默认「可逆的错误不必阻塞，先做后纠偏」，和本仓库要先问的清单冲突，所以只按场景取用能落地的几条。
 
 ## License
 
