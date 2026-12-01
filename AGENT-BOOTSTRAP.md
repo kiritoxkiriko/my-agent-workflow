@@ -33,9 +33,9 @@
 PLATFORM=codex
 COMMON_SKILLS_DIR="$HOME/.agents/skills"
 COMMON_AGENTS_FILE="$HOME/.agents/AGENTS.md"
-RAW_AGENTS_URL="https://raw.githubusercontent.com/kiritoxkiriko/my-agent-workflow/main/global/AGENTS.md"
+RAW_AGENTS_URL="https://raw.githubusercontent.com/kiritoxkiriko/my-agent-workflow/next/global/AGENTS.md"
 # 随本仓库分发的 Skill：按文件从 raw URL 下载，不 clone 本仓库。
-RAW_SKILLS_URL="https://raw.githubusercontent.com/kiritoxkiriko/my-agent-workflow/main/skills"
+RAW_SKILLS_URL="https://raw.githubusercontent.com/kiritoxkiriko/my-agent-workflow/next/skills"
 BUNDLED_SKILLS=(writing-documentation)
 BUNDLED_SKILL_FILES=(
   writing-documentation/SKILL.md

@@ -119,10 +119,10 @@ diff <(sed '/^## 派活与交接/,$d' global/AGENTS.md) <(sed '/^## 派活与交
   && echo "[ok] global/AGENTS.md ↔ global/AGENTS-no-t3.md 前半段一致"
 
 # 5.2 raw URL 域名拼写
-grep -qE 'raw\.githubusercontent\.com/kiritoxkiriko/my-agent-workflow/main/global/AGENTS\.md' README.md AGENT-BOOTSTRAP.md \
+grep -qE 'raw\.githubusercontent\.com/kiritoxkiriko/my-agent-workflow/next/global/AGENTS\.md' README.md AGENT-BOOTSTRAP.md \
   && echo "[ok] global/AGENTS.md raw URL" \
   || echo "[warn] 未匹配到 global/AGENTS.md raw URL"
-grep -qE 'raw\.githubusercontent\.com/kiritoxkiriko/my-agent-workflow/main/TERMINAL-SETUP\.md' README.md \
+grep -qE 'raw\.githubusercontent\.com/kiritoxkiriko/my-agent-workflow/next/TERMINAL-SETUP\.md' README.md \
   && echo "[ok] TERMINAL-SETUP.md raw URL" \
   || echo "[warn] 未匹配到 TERMINAL-SETUP.md raw URL"
 

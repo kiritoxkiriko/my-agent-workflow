@@ -56,7 +56,7 @@
 
 把下面这句话发给目标 Agent，并替换平台名称：
 
-> 请阅读并按 <https://raw.githubusercontent.com/kiritoxkiriko/my-agent-workflow/main/AGENT-BOOTSTRAP.md> 完成本机安装；目标平台是 `codex`（或 `claude` / `opencode` / `agents`）。保留已有安装和本地修改，遇到冲突先展示差异。
+> 请阅读并按 <https://raw.githubusercontent.com/kiritoxkiriko/my-agent-workflow/next/AGENT-BOOTSTRAP.md> 完成本机安装；目标平台是 `codex`（或 `claude` / `opencode` / `agents`）。保留已有安装和本地修改，遇到冲突先展示差异。
 
 **不需要 clone 本仓库。** 规则通过 raw URL 下载；5 个 Skill 从各自上游 clone，保留脚本和模板的目录结构；`writing-documentation` 按文件从 raw URL 下载。
 
@@ -91,7 +91,7 @@
 
 执行安装剧本 §4，从以下地址下载规则，比较差异后备份并写入通用位和目标平台副本：
 
-<https://raw.githubusercontent.com/kiritoxkiriko/my-agent-workflow/main/global/AGENTS.md>
+<https://raw.githubusercontent.com/kiritoxkiriko/my-agent-workflow/next/global/AGENTS.md>
 
 OpenCode 还需把 `~/.agents/AGENTS.md` 合并到 `~/.config/opencode/opencode.json` 的 instructions 中，保留现有条目与其他配置。
 
@@ -111,7 +111,7 @@ OpenCode 还需把 `~/.agents/AGENTS.md` 合并到 `~/.config/opencode/opencode.
 
 macOS + Homebrew + Zsh 用户可以把下面这句话交给 Agent：
 
-> 请阅读并按 <https://raw.githubusercontent.com/kiritoxkiriko/my-agent-workflow/main/TERMINAL-SETUP.md> 配置本机终端；保留已有配置，修改前先备份并展示差异。
+> 请阅读并按 <https://raw.githubusercontent.com/kiritoxkiriko/my-agent-workflow/next/TERMINAL-SETUP.md> 配置本机终端；保留已有配置，修改前先备份并展示差异。
 
 [TERMINAL-SETUP.md](./TERMINAL-SETUP.md) 会完成：
 
