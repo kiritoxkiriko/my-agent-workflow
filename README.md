@@ -154,15 +154,23 @@ macOS + Homebrew + Zsh 用户可以把这句交给 agent：
 - **改分发清单**：同时更新本文的 Skill 表和剧本 §1 的 `BUNDLED_SKILLS`、`BUNDLED_SKILL_FILES`。
 - **终端升级或回滚**：按 [TERMINAL-SETUP.md](./install/TERMINAL-SETUP.md) §2 / §8 执行，先备份再合并。
 
-## 来源
+## 来源与融入
 
-| 来源 | 内容 | 处理方式 |
+| 来源 | 提供了什么 | 怎么处理 |
 |---|---|---|
-| [卡兹克（@Khazix0918）的推文](https://x.com/Khazix0918/status/2124680457623425334) | `rules/AGENTS.md` 的写作方向和取材 | 只是启发，规则从零重写，不含他人原文 |
-| 多家 agent 工作流的公开做法，包括 [backnotprop/pstack](https://github.com/backnotprop/pstack)（MIT，上游 `cursor/plugins/pstack`，作者 Poteto） | 「怎么改」「怎么验」里的排查与验收方法 | 按本仓库的场景重写，不引入它们的 Skill、原则库和 agent 定义 |
+| [卡兹克（@Khazix0918）的推文](https://x.com/Khazix0918/status/2124680457623425334) | 规则的写作方向和取材 | 只是启发，文字从零重写，不留原文 |
+| [backnotprop/pstack](https://github.com/backnotprop/pstack)（MIT，上游 `cursor/plugins/pstack`，作者 Poteto） | 「怎么验」里的三条做法 | 按本仓库场景用中文重写，见下表 |
 | 本仓库 | `writing-documentation`、安装剧本、终端剧本 | 自己写 |
 
-这些做法的上游是一整套绑定具体模型的 Skill，多数要求入口文件里几乎所有原则同时在场，还默认「可逆的错误不必阻塞，先做后纠偏」，和本仓库要先问的清单冲突，所以只按场景取用能落地的几条。
+从 pstack 融进来的三条，都在 `rules/AGENTS.md` 和 `rules/AGENTS-no-t3.md` 的「怎么验」，规则文件里不标出处，对照只留在这里：
+
+| 上游原则 | 本仓库的说法 |
+|---|---|
+| `principle-attack-the-premise` | 同一处连修两次还没过，先写下所有失败共有的前提，再找一个「前提为假时结果会不一样」的观察 |
+| `principle-explain-the-number` | 跑之前先写下什么结果会改变判断、噪声多大；报数说清跑了几次、差在哪里 |
+| `principle-test-behavior-not-implementation` | 改坏行为会红，只换实现仍绿；期望值从需求推 |
+
+其余都没有引入。上游是一整套绑定具体模型的 Skill 和原则库，入口文件要求几乎所有原则同时在场，还默认「可逆的错误不必阻塞，先做后纠偏」，和本仓库先问再动的清单冲突；它的 Skill、原则库和 agent 定义一样都不在本仓库里。
 
 ## License
 
