@@ -28,7 +28,7 @@
 | 目录 | 内容 | 谁看 |
 |---|---|---|
 | [`rules/`](./rules) | 全局规则：指令优先级、怎么配合、哪些事先问、怎么改、怎么验、写文档、派活与交接 | agent 每次会话都读 |
-| [`skills/`](./skills) | 随仓库分发的 Skill：`writing-documentation` | agent 按触发词调用 |
+| [`skills/`](./skills) | 随仓库分发的 Skill：`writing-documentation`、`readable-ai-writing` | agent 按触发词调用 |
 | [`install/`](./install) | 安装剧本：[`AGENT-BOOTSTRAP.md`](./install/AGENT-BOOTSTRAP.md) 装 Agent 环境，[`TERMINAL-SETUP.md`](./install/TERMINAL-SETUP.md) 配 macOS 终端 | 执行安装的 agent |
 | [`AGENTS.md`](./AGENTS.md) | 本仓库自己的维护规则 | 只有在本仓库改东西时 |
 
@@ -44,7 +44,8 @@ my-agent-workflow/
 │   ├── AGENTS.md          T3 Code 版全局规则
 │   └── AGENTS-no-t3.md    不带 T3 的版本，两版到「派活与交接」为止逐字一致
 ├── skills/
-│   └── writing-documentation/
+│   ├── writing-documentation/
+│   └── readable-ai-writing/
 └── install/
     ├── AGENT-BOOTSTRAP.md Agent 环境安装剧本
     └── TERMINAL-SETUP.md  macOS 终端工具链
@@ -128,6 +129,7 @@ OpenCode 还要把 `~/.agents/AGENTS.md` 合并进 `~/.config/opencode/opencode.
 | Skill | 触发场景 |
 |---|---|
 | [`writing-documentation`](./skills/writing-documentation) | 写、改、整理技术文档与工作文档：写在哪、用什么骨架、飞书版式与归属、交付前怎么验 |
+| [`readable-ai-writing`](./skills/readable-ai-writing) | 严格审稿或按规则重写整篇中文长文：模板化表达、防御句、对举、拖沓主干、空总结 |
 
 业务类 Skill（飞书、云厂商、浏览器等）由各自来源管理，不随本仓库分发。
 
@@ -160,6 +162,7 @@ macOS + Homebrew + Zsh 用户可以把这句交给 agent：
 |---|---|---|
 | [卡兹克（@Khazix0918）的推文](https://x.com/Khazix0918/status/2124680457623425334) | 规则的写作方向和取材 | 只是启发，文字从零重写，不留原文 |
 | [backnotprop/pstack](https://github.com/backnotprop/pstack)（MIT，上游 `cursor/plugins/pstack`，作者 Poteto） | 「怎么验」里的三条做法 | 按本仓库场景用中文重写，见下表 |
+| [starx237/readable-ai-writing](https://github.com/starx237/readable-ai-writing)（CC-BY-4.0） | `readable-ai-writing` 的 24 条写作规则 | 原文逐字节保留，另加一层使用说明 |
 | 本仓库 | `writing-documentation`、安装剧本、终端剧本 | 自己写 |
 
 从 pstack 融进来的三条，都在 `rules/AGENTS.md` 和 `rules/AGENTS-no-t3.md` 的「怎么验」，规则文件里不标出处，对照只留在这里：
