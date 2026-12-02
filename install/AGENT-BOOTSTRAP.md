@@ -45,6 +45,7 @@ BUNDLED_SKILL_FILES=(
   writing-documentation/scripts/check_doc.py
   readable-ai-writing/SKILL.md
   readable-ai-writing/LICENSE
+  readable-ai-writing/references/benchmark-prompts.json
   readable-ai-writing/references/rules.md
 )
 

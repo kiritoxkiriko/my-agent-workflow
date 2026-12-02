@@ -11,13 +11,7 @@ license: CC-BY-4.0
 
 # 可读性审稿
 
-一套 24 条的中文写作规则，逐条能落到句子层面。原文完整保存在 `references/rules.md`，本文件只讲什么时候用、按什么顺序用、哪些地方按本地约定改。
-
-## 什么时候用
-
-用：用户点名要按这套规则审稿；或者对一整篇中文文稿提出「严格审、逐句查、去掉 AI 味、读着不像人写的」这类要求。
-
-不用：日常写文档、代码注释、提交说明、消息和短文案。技术文档的行文和术语用 `tech-doc-style-chinese`，一般润色去模板用 `humanizer-zh`，写在哪、用什么骨架、交付前怎么验用 `writing-documentation`。几份同时在用时按这个分工走，不叠加套用。
+一套 24 条的中文写作规则，逐条能落到句子层面。原文完整保存在 `references/rules.md`，本文件只讲按什么顺序用、哪些地方按本地约定改。
 
 ## 怎么用
 
@@ -25,6 +19,7 @@ license: CC-BY-4.0
 2. 定优先级：用户明确的编辑要求 > 不新增事实、不改数字和归因 > 本文规则 > 作者原有声音。原文总纲也写了用户明确要求优先，这条照办。
 3. 通读一遍再动手，标出要改的段落。逐段改时重点查总纲列的六处高频漏点：主谓之间加逗号、规则 22 的禁用词、对举、漏掉或硬加转折词、防御句、段尾格言。
 4. 改完对照原文核一遍：有没有丢信息、把可能改成确定、把相关写成因果。丢了就补回去。
+5. 拿不准这套规则管不管用的时候，用 `references/benchmark-prompts.json` 里的题：28 道写作题加 2 道改写题，覆盖教学、技术、研究、商业和公共传播。同一题改写前后各写一遍对照，比通读规则更能看出它到底改掉了什么。
 
 ## 和原文不一样的地方
 
@@ -38,4 +33,4 @@ license: CC-BY-4.0
 
 ## 出处
 
-`references/rules.md` 取自 [starx237/readable-ai-writing](https://github.com/starx237/readable-ai-writing)，逐字节未改，许可证 CC-BY-4.0 见 [LICENSE](./LICENSE)。本 skill 只额外加了这一层使用说明。
+`references/rules.md` 和 `references/benchmark-prompts.json` 取自 [starx237/readable-ai-writing](https://github.com/starx237/readable-ai-writing)，逐字节未改，许可证 CC-BY-4.0 见 [LICENSE](./LICENSE)。本 skill 只额外加了这一层使用说明。
