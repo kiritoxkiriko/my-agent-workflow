@@ -1,6 +1,6 @@
 ---
 name: readable-ai-writing
-description: 用一套逐句可查的规则审阅和改写中文长文，针对模板化表达、防御句、对举、拖沓的主干和空总结。用户明确要求严格审稿或按规则重写整篇中文文稿时使用；日常撰写、技术文档风格和一般润色分别用 writing-documentation、tech-doc-style-chinese、humanizer-zh。
+description: 用一套逐句可查的规则审阅和改写中文长文，针对模板化表达、防御句、对举、拖沓的主干和空总结。用户明确要求严格审稿或按规则重写整篇中文文稿时使用；日常撰写用 writing-documentation，技术文档风格和一般润色用 tech-doc-style-chinese。
 allowed-tools:
   - Read
   - Write
